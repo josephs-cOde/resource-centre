@@ -22,6 +22,11 @@ laptop = [
     ["L003", "HP Pavilion Plus 14", "Yes", ""],
 ]
 
+def print_header(message):
+    print("")
+    print("==============================================")
+    print(message)
+    print("==============================================")
 
 # Count available items
 def count_available(items):
@@ -55,10 +60,7 @@ def go():
     while x != 0:
 
         if x == 1:
-            print("")
-            print("==============================================")
-            print("Add an item")
-            print("==============================================")
+            print_header("Add an item")
             print("\nItem types:")
             print("1. Digital Camera")
             print("2. Laptop")
@@ -77,22 +79,16 @@ def go():
                 print("Invalid item type.")
 
         elif x == 2:
-            print("")
-            print("==============================================")
-            print("Display available items")
-            print("==============================================")
+            print_header("Display")
             for i in camera:
                 if i[2] == "Yes":
                     print(i[0], i[1])
-            for i in l:
+            for i in laptop:
                 if i[2] == "Yes":
                     print(i[0], i[1])
 
         elif x == 3:
-            print("")
-            print("==============================================")
-            print("Loan an item")
-            print("==============================================")
+            print_header("Loan")
             print("\nItem types:")
             print("1. Digital Camera")
             print("2. Laptop")
@@ -110,12 +106,12 @@ def go():
                             i[3] = d
                             print("Camera", tag, "loaned out.")
             elif t == 2:
-                for i in l:
+                for i in laptop:
                     if i[2] == "Yes":
                         print(i[0], i[1])
                 tag = input("Enter asset tag >")
                 d = input("Enter due date >")
-                for i in l:
+                for i in laptop:
                     if i[0] == tag:
                         if i[2] == "Yes":
                             i[2] = "No"
@@ -125,10 +121,7 @@ def go():
                 print("Invalid item type.")
 
         elif x == 4:
-            print("")
-            print("==============================================")
-            print("Return an item")
-            print("==============================================")
+            print_header("Return")
             print("\nItem types:")
             print("1. Digital Camera")
             print("2. Laptop")
@@ -142,7 +135,7 @@ def go():
                         print("Camera", tag, "returned.")
             elif t == 2:
                 tag = input("Enter asset tag >")
-                for i in l:
+                for i in laptop:
                     if i[0] == tag:
                         i[2] = "Yes"
                         i[3] = ""
@@ -152,7 +145,7 @@ def go():
 
         elif x == 5:
             print("Cameras available:", count_available(camera))
-            print("Laptops available:", count_available(l))
+            print("Laptops available:", count_available(laptop))
 
         else:
             print("Invalid choice.")
