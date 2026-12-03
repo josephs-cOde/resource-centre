@@ -54,98 +54,112 @@ def menu():
             print("Invalid choice, please enter again.\n")
     return x
 
+def add_item():
+    print_header("Add an item")
+    print("\nItem types:")
+    print("1. Digital Camera")
+    print("2. Laptop")
+    t = int(input("Enter option to select item type >"))
+    if t == 1:
+        tag = input("Enter asset tag >")
+        desc = input("Enter description >")
+        camera.append([tag, desc, "Yes", ""])
+        print("Digital camera added.")
+    elif t == 2:
+        tag = input("Enter asset tag >")
+        desc = input("Enter description >")
+        laptop.append([tag, desc, "Yes", ""])
+        print("Laptop added.")
+    else:
+        print("Invalid item type.")
+
+def display_items():
+    print_header("Display")
+    for i in camera:
+        if i[2] == "Yes":
+            print(i[0], i[1])
+    for i in laptop:
+        if i[2] == "Yes":
+            print(i[0], i[1])
+
+def loan_item():
+    print_header("Loan")
+    print("\nItem types:")
+    print("1. Digital Camera")
+    print("2. Laptop")
+    t = int(input("Enter option to select item type >"))
+    if t == 1:
+        for i in camera:
+            if i[2] == "Yes":
+                print(i[0], i[1])
+        tag = input("Enter asset tag >")
+        d = input("Enter due date >")
+        for i in camera:
+            if i[0] == tag:
+                if i[2] == "Yes":
+                    i[2] = "No"
+                    i[3] = d
+                    print("Camera", tag, "loaned out.")
+    elif t == 2:
+        for i in laptop:
+            if i[2] == "Yes":
+                print(i[0], i[1])
+        tag = input("Enter asset tag >")
+        d = input("Enter due date >")
+        for i in laptop:
+            if i[0] == tag:
+                if i[2] == "Yes":
+                    i[2] = "No"
+                    i[3] = d
+                    print("Laptop", tag, "loaned out.")
+    else:
+        print("Invalid item type.")
+
+def return_item():
+    print_header("Return")
+    print("\nItem types:")
+    print("1. Digital Camera")
+    print("2. Laptop")
+    t = int(input("Enter option to select item type >"))
+    if t == 1:
+        tag = input("Enter asset tag >")
+        for i in camera:
+            if i[0] == tag:
+                i[2] = "Yes"
+                i[3] = ""
+                print("Camera", tag, "returned.")
+    elif t == 2:
+        tag = input("Enter asset tag >")
+        for i in laptop:
+            if i[0] == tag:
+                i[2] = "Yes"
+                i[3] = ""
+                print("Laptop", tag, "returned.")
+    else:
+        print("Invalid item type.")
+
+def display_counts():
+    print("Cameras available:", count_available(camera))
+    print("Laptops available:", count_available(laptop))
 
 def go():
     x = menu()
     while x != 0:
 
         if x == 1:
-            print_header("Add an item")
-            print("\nItem types:")
-            print("1. Digital Camera")
-            print("2. Laptop")
-            t = int(input("Enter option to select item type >"))
-            if t == 1:
-                tag = input("Enter asset tag >")
-                desc = input("Enter description >")
-                camera.append([tag, desc, "Yes", ""])
-                print("Digital camera added.")
-            elif t == 2:
-                tag = input("Enter asset tag >")
-                desc = input("Enter description >")
-                laptop.append([tag, desc, "Yes", ""])
-                print("Laptop added.")
-            else:
-                print("Invalid item type.")
+            add_item()
 
         elif x == 2:
-            print_header("Display")
-            for i in camera:
-                if i[2] == "Yes":
-                    print(i[0], i[1])
-            for i in laptop:
-                if i[2] == "Yes":
-                    print(i[0], i[1])
+            display_items()
 
         elif x == 3:
-            print_header("Loan")
-            print("\nItem types:")
-            print("1. Digital Camera")
-            print("2. Laptop")
-            t = int(input("Enter option to select item type >"))
-            if t == 1:
-                for i in camera:
-                    if i[2] == "Yes":
-                        print(i[0], i[1])
-                tag = input("Enter asset tag >")
-                d = input("Enter due date >")
-                for i in camera:
-                    if i[0] == tag:
-                        if i[2] == "Yes":
-                            i[2] = "No"
-                            i[3] = d
-                            print("Camera", tag, "loaned out.")
-            elif t == 2:
-                for i in laptop:
-                    if i[2] == "Yes":
-                        print(i[0], i[1])
-                tag = input("Enter asset tag >")
-                d = input("Enter due date >")
-                for i in laptop:
-                    if i[0] == tag:
-                        if i[2] == "Yes":
-                            i[2] = "No"
-                            i[3] = d
-                            print("Laptop", tag, "loaned out.")
-            else:
-                print("Invalid item type.")
+            loan_item()
 
         elif x == 4:
-            print_header("Return")
-            print("\nItem types:")
-            print("1. Digital Camera")
-            print("2. Laptop")
-            t = int(input("Enter option to select item type >"))
-            if t == 1:
-                tag = input("Enter asset tag >")
-                for i in camera:
-                    if i[0] == tag:
-                        i[2] = "Yes"
-                        i[3] = ""
-                        print("Camera", tag, "returned.")
-            elif t == 2:
-                tag = input("Enter asset tag >")
-                for i in laptop:
-                    if i[0] == tag:
-                        i[2] = "Yes"
-                        i[3] = ""
-                        print("Laptop", tag, "returned.")
-            else:
-                print("Invalid item type.")
+            return_item()
 
         elif x == 5:
-            print("Cameras available:", count_available(camera))
-            print("Laptops available:", count_available(laptop))
+            display_counts()
 
         else:
             print("Invalid choice.")
